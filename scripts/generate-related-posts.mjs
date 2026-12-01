@@ -69,6 +69,7 @@ const SERVICE_CATEGORIES = {
   "ac-maintenance":    ["ac", "maintenance"],
   "furnace-repair":    ["furnace", "maintenance"],
   "furnace-installation": ["furnace", "maintenance"],
+  "furnace-maintenance": ["furnace", "maintenance"],
   "heat-pump-services":["heat-pump", "maintenance"],
   "ductless-mini-split":["ac", "heat-pump"],
   "vrf-systems":       ["commercial", "maintenance"],
