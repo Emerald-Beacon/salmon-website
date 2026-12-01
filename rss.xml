@@ -6,7 +6,7 @@
   <atom:link href="https://salmonhvac.com/sitemap.rss" rel="self" type="application/rss+xml" />
   <description>HVAC tips, rebate guides, repair advice, and equipment resources for Utah homeowners from Salmon HVAC.</description>
   <language>en-us</language>
-  <lastBuildDate>Thu, 26 Nov 2026 18:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 18:00:00 GMT</lastBuildDate>
   <item>
     <title>Mini-Split Maintenance 101: Cleaning Filters, Coils &amp; Keeping Ductless Efficient in Utah</title>
     <link>https://salmonhvac.com/blog/mini-split-maintenance-utah/</link>
@@ -1326,6 +1326,14 @@
     <description>Single-zone or multi-zone mini-split? Compare cost, efficiency, and reliability to pick the right ductless setup for your Northern Utah home — room by room.</description>
     <pubDate>Tue, 10 Nov 2026 18:00:00 GMT</pubDate>
     <enclosure url="https://salmonhvac.com/assets/images/blog/wordpress/2026/07/ductless-mini-split-indoor-unit-utah.jpg" type="image/jpeg" />
+  </item>
+  <item>
+    <title>Evaporative (Swamp) Cooler vs. Central AC in Utah’s Dry Climate: Costs &amp; Trade-offs</title>
+    <link>https://salmonhvac.com/blog/swamp-cooler-vs-central-ac-utah/</link>
+    <guid isPermaLink="true">https://salmonhvac.com/blog/swamp-cooler-vs-central-ac-utah/</guid>
+    <description>Swamp cooler or central AC for your Utah home? Compare 2026 install and running costs, water use, and dry-climate performance to pick the right system.</description>
+    <pubDate>Tue, 01 Dec 2026 18:00:00 GMT</pubDate>
+    <enclosure url="https://salmonhvac.com/assets/images/hvac-outdoor-unit.webp" type="image/jpeg" />
   </item>
 </channel>
 </rss>
