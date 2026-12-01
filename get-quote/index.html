@@ -120,8 +120,8 @@ var _gtmTimer=setTimeout(_loadGTM,10000);
       font-size: 0.78rem !important;
       color: var(--text-light, #888) !important;
     }
-    .form-consent .form-consent-text {
-      margin-bottom: 10px;
+    .form-consent .form-consent-links {
+      font-size: 0.78rem;
     }
     .form-consent .checkbox-row {
       font-size: 0.78rem;
@@ -606,7 +606,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </fieldset>
 
             <div class="form-consent">
-              <p class="form-consent-text">By submitting this form, you agree that Salmon HVAC may contact you by call, text message, and email about your quote request, appointment scheduling, estimate follow-up, or related services. Consent to these service-related communications is not a condition of purchase.</p>
+              <label class="checkbox-row" for="quote-sms-consent">
+                <input
+                  type="checkbox"
+                  id="quote-sms-consent"
+                  name="sms-consent"
+                  value="yes"
+                >
+                <span>I agree to get texts from Salmon HVAC about my appointments and service. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span>
+              </label>
               <label class="checkbox-row" for="quote-marketing-consent">
                 <input
                   type="checkbox"
@@ -614,8 +622,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   name="marketing-consent"
                   value="yes"
                 >
-                <span>I agree to receive occasional promotional texts and emails from Salmon HVAC at the contact information provided above. Consent is not a condition of purchase. Reply STOP to opt out of texts, and use the unsubscribe link in marketing emails. Message and data rates may apply.</span>
+                <span>I agree to get special offers by text from Salmon HVAC. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</span>
               </label>
+              <p class="form-consent-links"><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms-of-service/">Terms of Service</a></p>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">
