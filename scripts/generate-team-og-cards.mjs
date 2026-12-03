@@ -11,6 +11,12 @@
  * build, so a production deploy never depends on sharp resolving on the build
  * image. Re-run whenever headshots or the roster change.
  *
+ * NOTE: text is rendered by librsvg via sharp, which resolves fonts from the
+ * system - not from assets/fonts/. Rajdhani is very likely NOT available, so
+ * cards render in a fallback sans. fitFontSize() uses a deliberately generous
+ * width estimate to absorb that, but if you regenerate on a different machine,
+ * open a couple of cards and check the name still fits.
+ *
  * Run: node scripts/generate-team-og-cards.mjs
  */
 
@@ -19,6 +25,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { team } from "../data/team.mjs";
+import { MANIFEST_PATH, cardFingerprint } from "./lib/og-manifest.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -196,6 +203,9 @@ async function main() {
       pruned++;
     }
   }
+
+  const manifest = Object.fromEntries(active.map((m) => [m.slug, cardFingerprint(m)]));
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
 
   console.log(`Generated ${active.length} OG cards` + (pruned ? `, pruned ${pruned}` : ""));
 }

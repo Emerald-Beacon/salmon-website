@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { team } from "../data/team.mjs";
 import { slugify, assertUniqueSlugs } from "./lib/team-slug.mjs";
+import { cardFingerprint, MANIFEST_PATH } from "./lib/og-manifest.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -38,6 +39,21 @@ export function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/**
+ * Serialize a JSON-LD object for embedding in a <script> tag.
+ *
+ * HTML entity escaping is wrong here - browsers do not decode entities inside
+ * <script>, so escapeHtml would put a literal "&amp;" in the structured data
+ * and a backslash would make the JSON unparseable. Escaping "<" is what keeps
+ * a name containing "</script>" from breaking out.
+ *
+ * @param {object} obj
+ * @returns {string}
+ */
+export function jsonLd(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, "\\u003c");
 }
 
 const initials = (name) =>
@@ -78,7 +94,7 @@ function aboutExtras(member) {
 }
 
 function credentialsSection(member) {
-  if (!member.certs.length) return "";
+  if (!member.certs?.length) return "";
   const items = member.certs.map((c) => `<li>${escapeHtml(c)}</li>`).join("\n          ");
   return `
       <section class="meet-section" aria-labelledby="credentials-heading">
@@ -117,6 +133,22 @@ export function renderMemberPage(member) {
   const ogImage = ogImageUrl(member);
   const name = escapeHtml(member.name);
   const role = escapeHtml(member.role);
+  const structuredData = jsonLd({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url,
+    mainEntity: {
+      "@type": "Person",
+      name: member.name,
+      jobTitle: member.role,
+      worksFor: {
+        "@type": "HVACBusiness",
+        name: "Salmon HVAC",
+        telephone: PHONE_DISPLAY,
+        url: SITE,
+      },
+    },
+  });
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -173,22 +205,7 @@ var _gtmTimer=setTimeout(_loadGTM,10000);
   <link rel="stylesheet" href="/assets/css/meet.css?v=1">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "${url}",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "${name}",
-      "jobTitle": "${role}",
-      "worksFor": {
-        "@type": "HVACBusiness",
-        "name": "Salmon HVAC",
-        "telephone": "${PHONE_DISPLAY}",
-        "url": "${SITE}"
-      }
-    }
-  }
+${structuredData}
   </script>
 ${partial("head-scripts")}
 </head>
@@ -235,6 +252,38 @@ ${region("footer")}
 }
 
 /**
+ * Reject a roster entry that would render a broken page.
+ *
+ * Without this, an absent `certs` key throws a cryptic TypeError and an absent
+ * `bio` ships the literal word "undefined" to a customer.
+ *
+ * @param {object} member
+ */
+export function assertValidMember(member) {
+  const who = member && member.name ? String(member.name) : "<unnamed entry>";
+  const fail = (msg) => {
+    throw new Error(`data/team.mjs - ${who}: ${msg}`);
+  };
+
+  for (const field of ["name", "role", "bio", "slug"]) {
+    const value = member?.[field];
+    if (typeof value !== "string" || !value.trim()) {
+      fail(`\`${field}\` must be a non-empty string.`);
+    }
+  }
+  if (!Array.isArray(member.certs)) {
+    fail("`certs` must be an array (use [] to omit the section).");
+  }
+  if (member.slug !== slugify(member.name) && !member.slugOverride) {
+    fail(
+      `slug "${member.slug}" does not match slugify("${member.name}") = ` +
+        `"${slugify(member.name)}". If this is deliberate (two people with the ` +
+        `same name), set slugOverride: true on this entry.`
+    );
+  }
+}
+
+/**
  * A page whose og:image 404s is the feature's worst failure: the customer gets a
  * link with no face. Cards are generated locally and committed, so a missing one
  * means someone added a member without running the card script. Stop the build.
@@ -253,17 +302,63 @@ export function assertOgCardsExist(members) {
   }
 }
 
+/**
+ * Fail if a committed card no longer matches the roster it was rendered from.
+ *
+ * assertOgCardsExist catches a *missing* card (which covers renames, since the
+ * slug changes). This catches a *stale* one: change someone's role, or drop a
+ * new headshot at the same path, and the texted preview would still show the
+ * old title or the old face.
+ *
+ * @param {{name: string, slug: string}[]} members
+ */
+export function assertOgCardsCurrent(members) {
+  if (!fs.existsSync(MANIFEST_PATH)) {
+    throw new Error(`Missing ${MANIFEST_PATH}. Run: node scripts/generate-team-og-cards.mjs`);
+  }
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
+  const stale = members.filter((m) => manifest[m.slug] !== cardFingerprint(m));
+  if (stale.length) {
+    throw new Error(
+      `Link preview card out of date for: ${stale.map((m) => m.name).join(", ")}. ` +
+        `Run: node scripts/generate-team-og-cards.mjs`
+    );
+  }
+}
+
+/**
+ * Delete generated pages for anyone no longer on the active roster, so a
+ * departed employee's face does not stay live at a guessable URL.
+ *
+ * Only removes directories that look like generated pages (they contain an
+ * index.html) - a hand-made folder under meet/ is left alone rather than
+ * silently vanishing at build time.
+ *
+ * @param {string} dir
+ * @param {Set<string>} keepSlugs
+ * @returns {string[]} the slugs removed
+ */
+export function prunePages(dir, keepSlugs) {
+  const removed = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || keepSlugs.has(entry.name)) continue;
+    if (!fs.existsSync(path.join(dir, entry.name, "index.html"))) continue;
+    fs.rmSync(path.join(dir, entry.name), { recursive: true, force: true });
+    removed.push(entry.name);
+  }
+  return removed.sort();
+}
+
 function main() {
   const active = team.filter((m) => m.active);
 
   // A bad roster must stop the build, never ship a wrong page to a customer.
   assertUniqueSlugs(active);
   assertOgCardsExist(active);
+  assertOgCardsCurrent(active);
 
   for (const m of team) {
-    if (m.slug !== slugify(m.name)) {
-      throw new Error(`Slug "${m.slug}" does not match slugify("${m.name}") = "${slugify(m.name)}".`);
-    }
+    assertValidMember(m);
     if (m.photo && !fs.existsSync(path.join(ROOT, m.photo.replace(/^\//, "")))) {
       throw new Error(`Photo for ${m.name} not found on disk: ${m.photo}`);
     }
@@ -277,18 +372,12 @@ function main() {
     fs.writeFileSync(path.join(dir, "index.html"), renderMemberPage(m));
   }
 
-  // Prune pages for anyone no longer on the active roster, so a departed
-  // employee's face does not stay live at a guessable URL.
-  const keep = new Set(active.map((m) => m.slug));
-  let pruned = 0;
-  for (const entry of fs.readdirSync(OUT_DIR, { withFileTypes: true })) {
-    if (entry.isDirectory() && !keep.has(entry.name)) {
-      fs.rmSync(path.join(OUT_DIR, entry.name), { recursive: true, force: true });
-      pruned++;
-    }
-  }
+  const pruned = prunePages(OUT_DIR, new Set(active.map((m) => m.slug)));
 
-  console.log(`Generated ${active.length} /meet/ pages` + (pruned ? `, pruned ${pruned}` : ""));
+  console.log(
+    `Generated ${active.length} /meet/ pages` +
+      (pruned.length ? `, pruned ${pruned.length} (${pruned.join(", ")})` : "")
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

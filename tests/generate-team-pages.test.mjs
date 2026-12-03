@@ -107,12 +107,28 @@ test("every referenced photo exists on disk", () => {
 
 test("the /our-team/ grid has not drifted from the roster", () => {
   const grid = fs.readFileSync("our-team/index.html", "utf8");
+  const esc = (v) => v.replace(/&/g, "&amp;").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   for (const m of team.filter((x) => x.active)) {
-    const escaped = m.name.replace(/&/g, "&amp;");
-    assert.match(grid, new RegExp(`<h3>${escaped}</h3>`),
-      `${m.name} is in data/team.mjs but not on the /our-team/ grid`);
+    // Name AND role, so a role change in data/team.mjs cannot ship a customer
+    // two different job titles on two pages.
+    assert.match(
+      grid,
+      new RegExp(`<h3>${esc(m.name)}</h3>\\s*<span class="flip-title">${esc(m.role)}</span>`),
+      `${m.name} (${m.role}) does not match the /our-team/ grid`
+    );
   }
 });
+
+test("the /our-team/ grid has no one the roster is missing", () => {
+  const grid = fs.readFileSync("our-team/index.html", "utf8");
+  const names = [...grid.matchAll(/<div class="flip-card-(?:avatar|front)">[\s\S]*?<h3>([^<]+)<\/h3>/g)]
+    .map((m) => m[1].replace(/&amp;/g, "&"));
+  const roster = new Set(team.map((m) => m.name));
+  for (const n of new Set(names)) {
+    assert.ok(roster.has(n), `${n} is on the /our-team/ grid but not in data/team.mjs`);
+  }
+});
+
 
 test("generator output is already build.mjs-stable (head-scripts inlined)", () => {
   const html = renderMemberPage(minimal);
@@ -123,4 +139,26 @@ test("generator output is already build.mjs-stable (head-scripts inlined)", () =
     "generated page must already contain head-scripts, or build.mjs rewrites every page on each run"
   );
   assert.equal(html.split(marker).length - 1, 1, "head-scripts must appear exactly once");
+});
+
+test("JSON-LD is valid JSON and not HTML-escaped", () => {
+  const html = renderMemberPage({ ...minimal, name: 'Bob \\ "Buddy" & Co', role: "Sales & Install" });
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  const parsed = JSON.parse(ld); // must not throw
+  assert.equal(parsed.mainEntity.name, 'Bob \\ "Buddy" & Co');
+  assert.equal(parsed.mainEntity.jobTitle, "Sales & Install");
+});
+
+test("JSON-LD cannot break out of its script tag", () => {
+  const html = renderMemberPage({ ...minimal, name: "Evil </script><script>x" });
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  assert.doesNotMatch(ld, /<\/script>/i);
+  assert.equal(JSON.parse(ld).mainEntity.name, "Evil </script><script>x");
+});
+
+test("every real roster page emits parseable JSON-LD", () => {
+  for (const m of team) {
+    const ld = renderMemberPage(m).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    assert.doesNotThrow(() => JSON.parse(ld), m.name);
+  }
 });
