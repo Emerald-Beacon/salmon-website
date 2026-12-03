@@ -113,3 +113,14 @@ test("the /our-team/ grid has not drifted from the roster", () => {
       `${m.name} is in data/team.mjs but not on the /our-team/ grid`);
   }
 });
+
+test("generator output is already build.mjs-stable (head-scripts inlined)", () => {
+  const html = renderMemberPage(minimal);
+  const headScripts = fs.readFileSync("assets/partials/head-scripts.html", "utf8").trim();
+  const marker = headScripts.split("\n")[0];
+  assert.ok(
+    html.includes(marker),
+    "generated page must already contain head-scripts, or build.mjs rewrites every page on each run"
+  );
+  assert.equal(html.split(marker).length - 1, 1, "head-scripts must appear exactly once");
+});
