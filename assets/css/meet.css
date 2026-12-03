@@ -1,0 +1,193 @@
+/* ============================================
+   Salmon HVAC - /meet/<slug>/ team intro pages
+   Opened on a phone, from a text, one-handed.
+   Mobile-first; uses the site's existing tokens.
+   ============================================ */
+
+.meet-main {
+  padding: 110px 0 60px;
+  background: var(--light-bg);
+  min-height: 60vh;
+}
+
+.meet-card {
+  width: min(680px, calc(100% - 32px));
+  margin: 0 auto;
+  background: var(--light-surface);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* --- Hero --- */
+
+.meet-hero {
+  background: var(--gradient-brand);
+  padding: 36px 24px 30px;
+  text-align: center;
+  color: var(--text-inverse);
+}
+
+.meet-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, .75);
+  box-shadow: var(--shadow-sm);
+  margin: 0 auto 18px;
+  display: block;
+}
+
+/* Initials fallback inherits .flip-card-avatar from style.css; these
+   overrides size it to the profile hero rather than the team grid card. */
+.meet-photo-initials {
+  font-size: 3.4rem;
+  background: rgba(255, 255, 255, .22);
+  margin-bottom: 18px;
+}
+
+.meet-eyebrow {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .85);
+  margin: 0 0 6px;
+}
+
+.meet-name {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  margin: 0 0 4px;
+  color: #fff;
+}
+
+.meet-role {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0;
+  color: rgba(255, 255, 255, .92);
+}
+
+/* --- Sections --- */
+
+.meet-section {
+  padding: 26px 24px 0;
+}
+
+.meet-section h2 {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin: 0 0 10px;
+}
+
+.meet-section p {
+  color: var(--text-medium);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.meet-facts,
+.meet-certs,
+.meet-expect-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.meet-facts li,
+.meet-certs li,
+.meet-expect-list li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  color: var(--text-medium);
+  line-height: 1.55;
+}
+
+.meet-facts li::before,
+.meet-certs li::before,
+.meet-expect-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-magenta);
+}
+
+.meet-expect {
+  margin-top: 8px;
+}
+
+.meet-expect .meet-expect-list li::before {
+  background: var(--brand-ice-text);
+}
+
+/* --- Contact --- */
+
+.meet-contact {
+  padding: 28px 24px 32px;
+  margin-top: 26px;
+  text-align: center;
+  background: var(--light-muted);
+  border-top: 1px solid rgba(0, 0, 0, .06);
+}
+
+.meet-contact > p:first-child {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin: 0 0 14px;
+}
+
+.meet-call {
+  display: inline-block;
+  font-size: 1.08rem;
+  padding: 15px 30px;
+}
+
+.meet-contact-note {
+  font-size: .9rem;
+  color: var(--text-light);
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+
+/* --- Larger screens --- */
+
+@media (min-width: 768px) {
+  .meet-main {
+    padding: 130px 0 80px;
+  }
+
+  .meet-hero {
+    padding: 44px 36px 36px;
+  }
+
+  .meet-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .meet-name {
+    font-size: 2.5rem;
+  }
+
+  .meet-section {
+    padding: 30px 36px 0;
+  }
+
+  .meet-contact {
+    padding: 32px 36px 36px;
+  }
+}
