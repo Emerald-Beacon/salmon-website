@@ -30,6 +30,16 @@ const SKIP_DIRS = new Set([
   "tmp",
 ]);
 const NOINDEX_PATHS = new Set(["/thank-you/", "/commercial-portfolio/"]);
+// Whole trees excluded from the sitemap. /meet/ holds the per-person intro
+// pages that get texted to customers; they are deliberately noindex.
+const NOINDEX_PREFIXES = ["/meet/"];
+
+function isNoindex(urlPath) {
+  return (
+    NOINDEX_PATHS.has(urlPath) ||
+    NOINDEX_PREFIXES.some((prefix) => urlPath.startsWith(prefix))
+  );
+}
 
 // Priority and changefreq rules based on URL depth/type
 function getMeta(urlPath) {
@@ -90,7 +100,7 @@ const urls = unique
     const urlPath = rel === "index.html" ? "/" : "/" + rel.replace(/index\.html$/, "");
     return { file, urlPath };
   })
-  .filter(({ urlPath }) => !NOINDEX_PATHS.has(urlPath))
+  .filter(({ urlPath }) => !isNoindex(urlPath))
   .sort((a, b) => a.urlPath.localeCompare(b.urlPath))
   .map(({ file, urlPath }) => {
     const { priority, changefreq } = getMeta(urlPath);
