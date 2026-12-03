@@ -233,11 +233,31 @@ ${region("footer")}
 `;
 }
 
+/**
+ * A page whose og:image 404s is the feature's worst failure: the customer gets a
+ * link with no face. Cards are generated locally and committed, so a missing one
+ * means someone added a member without running the card script. Stop the build.
+ *
+ * @param {{name: string, slug: string}[]} members
+ */
+export function assertOgCardsExist(members) {
+  const missing = members.filter(
+    (m) => !fs.existsSync(path.join(ROOT, "assets", "images", "og", `meet-${m.slug}.jpg`))
+  );
+  if (missing.length) {
+    throw new Error(
+      `Missing link preview card for: ${missing.map((m) => m.name).join(", ")}. ` +
+        `Run: node scripts/generate-team-og-cards.mjs`
+    );
+  }
+}
+
 function main() {
   const active = team.filter((m) => m.active);
 
   // A bad roster must stop the build, never ship a wrong page to a customer.
   assertUniqueSlugs(active);
+  assertOgCardsExist(active);
 
   for (const m of team) {
     if (m.slug !== slugify(m.name)) {
