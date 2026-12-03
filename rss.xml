@@ -6,7 +6,7 @@
   <atom:link href="https://salmonhvac.com/sitemap.rss" rel="self" type="application/rss+xml" />
   <description>HVAC tips, rebate guides, repair advice, and equipment resources for Utah homeowners from Salmon HVAC.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 01 Dec 2026 18:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 18:00:00 GMT</lastBuildDate>
   <item>
     <title>Mini-Split Maintenance 101: Cleaning Filters, Coils &amp; Keeping Ductless Efficient in Utah</title>
     <link>https://salmonhvac.com/blog/mini-split-maintenance-utah/</link>
@@ -1334,6 +1334,14 @@
     <description>Swamp cooler or central AC for your Utah home? Compare 2026 install and running costs, water use, and dry-climate performance to pick the right system.</description>
     <pubDate>Tue, 01 Dec 2026 18:00:00 GMT</pubDate>
     <enclosure url="https://salmonhvac.com/assets/images/hvac-outdoor-unit.webp" type="image/jpeg" />
+  </item>
+  <item>
+    <title>Smart Thermostat Strategies to Cut Summer Cooling Bills in Utah</title>
+    <link>https://salmonhvac.com/blog/smart-thermostat-summer-savings-utah/</link>
+    <guid isPermaLink="true">https://salmonhvac.com/blog/smart-thermostat-summer-savings-utah/</guid>
+    <description>A smart thermostat only saves money if you use it right. Here are the setback schedules, pre-cooling tactics, ideal Utah summer temps, and 2027 rebates that lower your bill.</description>
+    <pubDate>Thu, 03 Dec 2026 18:00:00 GMT</pubDate>
+    <enclosure url="https://salmonhvac.com/assets/images/blog/wordpress/2025/08/smartthermostat.webp" type="image/jpeg" />
   </item>
 </channel>
 </rss>
