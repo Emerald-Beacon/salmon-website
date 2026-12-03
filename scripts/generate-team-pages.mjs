@@ -190,6 +190,7 @@ var _gtmTimer=setTimeout(_loadGTM,10000);
     }
   }
   </script>
+${partial("head-scripts")}
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
