@@ -9,12 +9,20 @@
 
 [build]
   publish = "dist"
-  command = "node scripts/build.mjs && node scripts/generate-blog-index.mjs && node scripts/generate-related-posts.mjs && node scripts/generate-redirects.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-rss.mjs && node scripts/stage-public.mjs && node scripts/prerender-homepage-blog.mjs && node scripts/optimize-dist.mjs"
+  command = "node scripts/generate-team-pages.mjs && node scripts/build.mjs && node scripts/generate-blog-index.mjs && node scripts/generate-related-posts.mjs && node scripts/generate-redirects.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-rss.mjs && node scripts/stage-public.mjs && node scripts/prerender-homepage-blog.mjs && node scripts/optimize-dist.mjs"
 
 [[redirects]]
   from = "/about/"
   to = "/our-team/"
   status = 301
+
+# Team intro pages: an unmatched /meet/<slug>/ (e.g. a name mismatch between the
+# dispatch system and the website roster) lands on the team page instead of
+# Netlify's unbranded 404 - this URL is in a customer's text message.
+[[redirects]]
+  from = "/meet/*"
+  to = "/our-team/"
+  status = 302
 
 # Removed duct cleaning posts (service not offered) -> related IAQ post
 [[redirects]]

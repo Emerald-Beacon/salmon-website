@@ -21,6 +21,7 @@ const PUBLIC_DIRS = [
   "contact",
   "financing",
   "get-quote",
+  "meet",
   "our-team",
   "privacy-policy",
   "services",
