@@ -63,8 +63,46 @@ function findIndexFiles(dir, results = []) {
   return results;
 }
 
+/**
+ * The page's own Article.dateModified, when it declares one.
+ *
+ * A git commit date answers "when did these bytes last change", which is not
+ * the same question Google asks of <lastmod>: when did the content meaningfully
+ * change. A template pass or a bulk reformat rewrites every file on one day,
+ * and a sitemap that then claims 200+ pages changed that day - while each page's
+ * own schema says 2025 - contradicts itself, and lastmod stops being believed.
+ * Where a post states its own dateModified, that is the better answer, so the
+ * sitemap and the on-page structured data tell crawlers the same story.
+ */
+function articleDateModified(file) {
+  try {
+    const html = fs.readFileSync(file, "utf8");
+    for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let parsed;
+      try {
+        parsed = JSON.parse(block[1]);
+      } catch {
+        continue;
+      }
+      const nodes = parsed["@graph"] ?? (Array.isArray(parsed) ? parsed : [parsed]);
+      for (const node of nodes) {
+        const type = Array.isArray(node?.["@type"]) ? node["@type"].join(" ") : node?.["@type"];
+        if (!/Article|BlogPosting/.test(type ?? "")) continue;
+        const date = String(node.dateModified ?? "").slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+      }
+    }
+  } catch {
+    // Unreadable or malformed page: fall back to the git/filesystem date.
+  }
+  return null;
+}
+
 function getLastmod(file) {
   const rel = path.relative(ROOT, file);
+
+  const declared = articleDateModified(file);
+  if (declared) return declared;
 
   try {
     const status = execFileSync("git", ["status", "--porcelain", "--", rel], {
