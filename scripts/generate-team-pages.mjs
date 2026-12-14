@@ -56,8 +56,6 @@ export function jsonLd(obj) {
   return JSON.stringify(obj, null, 2).replace(/</g, "\\u003c");
 }
 
-const initials = (name) =>
-  name.split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 /** `Meet <Full Name> | Salmon HVAC`, shortened to the first name if over 60 chars. */
 export function pageTitle(member) {
@@ -78,7 +76,7 @@ function avatarMarkup(member) {
   if (member.photo) {
     return `<img class="meet-photo" src="${escapeHtml(member.photo)}" alt="${escapeHtml(member.name)}, ${escapeHtml(member.role)} at Salmon HVAC" width="200" height="200">`;
   }
-  return `<div class="flip-card-avatar meet-photo meet-photo-initials" aria-hidden="true">${escapeHtml(initials(member.name))}</div>`;
+  return `<div class="flip-card-avatar flip-card-avatar-placeholder meet-photo" aria-hidden="true"></div>`;
 }
 
 function aboutExtras(member) {

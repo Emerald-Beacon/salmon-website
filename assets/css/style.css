@@ -12,3 +12,9 @@ a.flip-card{display:block;text-decoration:none;color:inherit}
 a.flip-card:focus-visible{outline:3px solid var(--brand-ice);outline-offset:3px;border-radius:6px}
 a.flip-card:focus-visible .flip-card-inner{transform:rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.flip-card-inner{transition:none}}
+
+/* Team members without a headshot yet. The circle, border and translucent fill
+   stay exactly as the initials avatar had them - only the glyph changes - so a
+   grid that mixes photos and placeholders still reads as one row of cards.
+   border-radius clips the background, so the shoulders meet the circle's edge. */
+.flip-card-avatar-placeholder{background-image:url("/assets/images/avatar-placeholder.svg");background-size:100% 100%;background-repeat:no-repeat;background-position:center;font-size:0}

@@ -19,10 +19,13 @@ test("renders name, role and bio", () => {
   assert.match(html, /Marty keeps systems running\./);
 });
 
-test("uses the initials avatar when there is no photo", () => {
+test("uses the silhouette placeholder when there is no photo", () => {
   const html = renderMemberPage(minimal);
-  assert.match(html, /flip-card-avatar[^>]*>MM</);
+  assert.match(html, /flip-card-avatar-placeholder/);
   assert.doesNotMatch(html, /<img[^>]*team-marty/);
+  // The placeholder must stay empty: initials here would leak a name into a
+  // slot the design now fills with a generic silhouette.
+  assert.match(html, /flip-card-avatar-placeholder[^>]*><\/div>/);
 });
 
 test("omits optional sections entirely when data is absent", () => {
