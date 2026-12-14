@@ -175,7 +175,9 @@ Cities are tiered by priority in `site-config.js`:
 
 ### Services
 
-11 core services: AC Repair, AC Installation, AC Maintenance, Furnace Repair, Furnace Installation, Heat Pump Services, Ductless Mini-Split, VRF Systems, Commercial HVAC, Indoor Air Quality, Emergency HVAC
+14 service pages live under `/services/`: AC Repair, AC Installation, AC Maintenance, Furnace Repair, Furnace Installation, Furnace Maintenance, Water Heaters, Heat Pump Services, Ductless Mini-Split, VRF Systems, Commercial HVAC, Indoor Air Quality, Emergency HVAC, HVAC Repair.
+
+The global nav and footer show a 12-item subset (they omit Furnace Maintenance and HVAC Repair); `/services/` itself lists all 14, and all 14 are in the sitemap. Keep this list in step with `assets/js/site-config.js` and the directories on disk.
 
 ### Forms
 
