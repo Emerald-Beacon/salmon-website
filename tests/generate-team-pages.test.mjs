@@ -162,3 +162,35 @@ test("every real roster page emits parseable JSON-LD", () => {
     assert.doesNotThrow(() => JSON.parse(ld), m.name);
   }
 });
+
+// A card that sits outside .team-grid is not a flex item, so it stretches to
+// its own row and the grid visually collapses to one column from that card
+// down. The markup still parses and every other roster check still passes,
+// so only a structural assertion catches it.
+test("every /our-team/ card sits inside the team grid", () => {
+  const lines = fs.readFileSync("our-team/index.html", "utf8").split("\n");
+  const start = lines.findIndex((l) => /class="team-grid"/.test(l));
+  assert.ok(start !== -1, "no .team-grid in our-team/index.html");
+
+  let depth = 0;
+  let enclosed = 0;
+  let closedAt = -1;
+  for (let i = start; i < lines.length; i++) {
+    const line = lines[i];
+    const opens = (line.match(/<(?:div|a)\b/g) || []).length;
+    const closes = (line.match(/<\/(?:div|a)>/g) || []).length;
+    if (/class="flip-card"/.test(line)) enclosed++;
+    depth += opens - closes;
+    if (depth === 0) { closedAt = i; break; }
+  }
+  assert.ok(closedAt !== -1, ".team-grid is never closed");
+
+  const total = (lines.join("\n").match(/class="flip-card"/g) || []).length;
+  assert.equal(
+    enclosed,
+    total,
+    `${total - enclosed} card(s) fall outside .team-grid (it closes at line ${closedAt + 1}) - ` +
+      `check for a stray </div> between cards`
+  );
+  assert.equal(enclosed, team.filter((m) => m.active).length);
+});
