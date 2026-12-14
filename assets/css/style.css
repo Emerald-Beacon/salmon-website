@@ -47,3 +47,24 @@ a.flip-card:focus-visible .flip-card-inner{transform:rotateY(180deg)}
 /* The page alternated light-bg / white down its length; adding a fourth section
    broke the run, so the service area takes the white slot. */
 .about-service-area{background:var(--light-surface)}
+
+/* Blog article tables. 21 posts styled these inline in a per-post <style>
+   block and 11 more had no table rules at all, so the same component rendered
+   two different ways. These defaults match the inline block's selectors exactly,
+   so a post that still carries its own block keeps winning on document order
+   while the unstyled posts finally get a table.
+   Deliberately no td:last-child rule: the inline block right-aligned the last
+   column and set white-space:nowrap, which is reasonable for a rebate figure
+   but wrong for the 233 last cells that hold a sentence - nowrap forced the
+   table past a phone's viewport and right-aligned prose reads as a mistake. */
+.article-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0}
+.article-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.article-table th,.article-table td{border:1px solid var(--light-muted);padding:.8rem;text-align:left;vertical-align:top}
+.article-table th{background:var(--light-bg);color:var(--dark-bg);font-weight:700}
+.source-list{font-size:.95rem;color:var(--text-medium)}
+.source-list a{word-break:break-word}
+/* On a phone a three-column comparison table squeezed to ~335px gives each
+   column roughly 65px, and words like "collateral" overflow their cell and get
+   clipped - the reader loses the text outright. A readable minimum plus the
+   wrapper's existing overflow-x trades a swipe for keeping all of the data. */
+@media (max-width:600px){.article-table{min-width:480px}}
