@@ -3,3 +3,12 @@
 .form-consent .checkbox-row+.checkbox-row{margin-top:14px}
 .form-consent-links{margin:14px 0 0;color:var(--text-medium);font-size:.85rem}
 .form-consent-links a{color:inherit;text-decoration:underline}
+
+/* Team cards link to the member's /meet/ intro page. The card was a <div>;
+   as an <a> it must not pick up link underlines or the default link color,
+   and keyboard users need the same flip + a visible focus ring that hover
+   gives mouse users. */
+a.flip-card{display:block;text-decoration:none;color:inherit}
+a.flip-card:focus-visible{outline:3px solid var(--brand-ice);outline-offset:3px;border-radius:6px}
+a.flip-card:focus-visible .flip-card-inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flip-card-inner{transition:none}}
