@@ -174,18 +174,6 @@ export const team = [
     active: true,
   },
   {
-    slug: "tyler-williams",
-    name: "Tyler Williams",
-    role: "Technician",
-    photo: "/assets/images/team-tyler-williams.webp",
-    bio: "Tyler handles residential and commercial service calls with expertise in AC repair, furnace diagnostics, and heat pump systems. He's known for fast, accurate diagnoses and reliable repairs.",
-    yearsExperience: null,
-    certs: [],
-    personal: null,
-    customerFacing: true,
-    active: true,
-  },
-  {
     slug: "brigham-burningham",
     name: "Brigham Burningham",
     role: "Technician",
@@ -207,7 +195,7 @@ export const team = [
     certs: [],
     personal: null,
     customerFacing: true,
-    active: true,
+    active: false,
   },
   {
     slug: "lex-hoskins",
@@ -291,7 +279,7 @@ export const team = [
     certs: [],
     personal: null,
     customerFacing: true,
-    active: true,
+    active: false,
   },
   {
     slug: "nate-stewart",
@@ -303,7 +291,7 @@ export const team = [
     certs: [],
     personal: null,
     customerFacing: true,
-    active: true,
+    active: false,
   },
   {
     slug: "tyler-karsaba",
