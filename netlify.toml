@@ -16,6 +16,15 @@
   to = "/our-team/"
   status = 301
 
+# "Tyler Williams" was a misspelling of Tyler Wilson, not a second technician.
+# A /meet/tyler-williams/ link already sent to a customer should land on him
+# rather than the generic team page, so this must precede the /meet/* catch-all
+# below - Netlify takes the first matching rule.
+[[redirects]]
+  from = "/meet/tyler-williams/"
+  to = "/meet/tyler-wilson/"
+  status = 301
+
 # Team intro pages: an unmatched /meet/<slug>/ (e.g. a name mismatch between the
 # dispatch system and the website roster) lands on the team page instead of
 # Netlify's unbranded 404 - this URL is in a customer's text message.
