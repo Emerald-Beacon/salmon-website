@@ -93,9 +93,11 @@ We provide full HVAC services across Northern Utah:
 - **Furnace Repair:** $150 - $600 (ignitor $150-250, heat exchanger $500+)
 - **AC Tune-Up:** $89 - $149
 - **Furnace Tune-Up:** $89 - $129
-- **AC Installation:** $4,500 - $12,000 (depends on tonnage and efficiency)
-- **Furnace Installation:** $3,500 - $8,000 (80% vs 96% AFUE)
-- **Heat Pump Installation:** $7,000 - $15,000 (before rebates)
+- **AC Installation:** $4,000 - $10,500 typical (depends on tonnage and efficiency)
+- **Furnace Installation:** $4,500 - $9,000 typical for high-efficiency models (basic 80% AFUE models can run less)
+- **Full System Replacement (furnace + AC):** $8,000 - $16,000+ typical
+- **Heat Pump Installation:** $8,000 - $16,000 typical (before rebates)
+- **Dual-Fuel Heat Pump + Furnace:** $11,000 - $18,000 typical (before rebates)
 - **Ductless Mini-Split:** $3,000 - $8,000 (single zone to multi-zone)
 
 ### Utility Rebates We Help With

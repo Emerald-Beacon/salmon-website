@@ -35,6 +35,15 @@ cannibalization risk. The wins are:
    > - Enbridge Gas ThermWise: furnace $300 (95-97.4% AFUE) or $350 (97.5%+ with ECM motor);
    >   dual-fuel $700-$1,200; smart thermostat $50 or $75.
    > - **Never state** "up to $2,000" (that is Idaho/Wyoming), "$5,000 combined savings", a
+>
+> **Installed prices (use these exact ranges in every post, checked December 2026):**
+> - Central AC: $4,000-$10,500
+> - Gas furnace, high-efficiency: $4,500-$9,000 (basic 80% AFUE: about $3,500-$5,500)
+> - Full system, furnace + AC: $8,000-$16,000+
+> - Heat pump: $8,000-$16,000 (standard $8,000-$13,000; cold-climate $10,000-$16,000)
+> - Dual-fuel, heat pump + furnace: $11,000-$18,000
+> - Describe them as typical Utah prices, not a Salmon HVAC quote. Do not say a heat pump
+>   costs a set amount more than an AC + furnace; the ranges overlap.
    >   ground-source rebate, or a rebate for a standard central AC. None is on the Utah list.
 3. **Refresh the 24-month-old early-2025 batch** — 30+ posts published Jan–Mar 2025 are now
    ~24 months old. These are the H1 refresh pool; AI citations favor content updated recently.
