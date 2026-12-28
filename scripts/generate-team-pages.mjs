@@ -198,7 +198,7 @@ var _gtmTimer=setTimeout(_loadGTM,10000);
   <noscript><link rel="stylesheet" href="/assets/css/fontawesome-subset.css"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
   <link rel="stylesheet" href="/assets/css/usability.css?v=1">
   <link rel="stylesheet" href="/assets/css/meet.css?v=1">
 

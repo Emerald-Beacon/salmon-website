@@ -169,7 +169,7 @@ Total pages scanned: 189
 | /blog/your-first-30-minutes-heating-emergency-action-plan/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 151 |
 | /blog/your-guide-to-hvac-repairs-in-salt-lake-what-utah-homeowners-should-know/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 150 |
 | /blog/your-hvac-thermostat-may-be-sabotaging-your-comfort/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 147 |
-| /commercial-portfolio/ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |  | ✅ | 167 |
+| /commercial-portfolio/ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |  | ✅ | 146 |
 | /contact/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 134 |
 | /financing/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 163 |
 | /get-quote/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 127 |

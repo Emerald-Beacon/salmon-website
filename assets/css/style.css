@@ -68,3 +68,7 @@ a.flip-card:focus-visible .flip-card-inner{transform:rotateY(180deg)}
    clipped - the reader loses the text outright. A readable minimum plus the
    wrapper's existing overflow-x trades a swipe for keeping all of the data. */
 @media (max-width:600px){.article-table{min-width:480px}}
+/* Small laptops: eight menu items only fit on one line with tighter spacing.
+   The hamburger menu takes over at 1100px. */
+.header .nav-link,.nav-phone{white-space:nowrap}
+@media (min-width:1101px) and (max-width:1279px){.header .nav-link{padding-left:6px;padding-right:6px;font-size:.82rem;letter-spacing:.03em}.header .nav-cta-btn{padding-left:12px;padding-right:12px;margin-left:4px}.nav-phone{padding:10px 12px;gap:8px;font-size:.95rem}}

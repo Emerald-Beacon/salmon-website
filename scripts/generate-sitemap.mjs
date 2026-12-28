@@ -29,7 +29,7 @@ const SKIP_DIRS = new Set([
   "scripts",
   "tmp",
 ]);
-const NOINDEX_PATHS = new Set(["/thank-you/", "/commercial-portfolio/"]);
+const NOINDEX_PATHS = new Set(["/thank-you/"]);
 // Whole trees excluded from the sitemap. /meet/ holds the per-person intro
 // pages that get texted to customers; they are deliberately noindex.
 const NOINDEX_PREFIXES = ["/meet/"];
