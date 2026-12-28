@@ -194,10 +194,13 @@ function initNavDropdowns() {
 /* ============================================
    FORM ATTRIBUTION FIELDS
 ============================================ */
+// Netlify strips the data-netlify attribute from forms when it deploys, so
+// select forms by name - an attribute selector never matches on the live site.
 function initAttributionFields() {
-    const forms = document.querySelectorAll('form[data-netlify]');
-    if (!forms.length) return;
+    const forms = document.querySelectorAll('form[name="contact"], form[name="get-quote"]');
 
+    // Runs on every page, not only form pages, so the first landing page and
+    // campaign tags are still known when the visitor reaches a form later.
     const storageKey = 'salmon_hvac_attribution';
     const trackedParams = [
         'utm_source',
@@ -266,7 +269,7 @@ function initAttributionFields() {
    CONTACT FORM HANDLING
 ============================================ */
 function initContactForm() {
-    const forms = document.querySelectorAll('.contact-form, form[data-netlify]');
+    const forms = document.querySelectorAll('.contact-form, .quote-form');
 
     forms.forEach(form => {
         form.querySelectorAll('input, textarea, select').forEach(field => {
@@ -375,7 +378,7 @@ function initConversionClickTracking() {
    GA4 QUOTE FORM TRACKING
 ============================================ */
 function initQuoteFormTracking() {
-    const form = document.querySelector('form[name="get-quote"][data-netlify]');
+    const form = document.querySelector('form[name="get-quote"]');
     if (!form) return;
 
     form.addEventListener('submit', function() {
