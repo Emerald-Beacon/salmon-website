@@ -98,14 +98,14 @@ We provide full HVAC services across Northern Utah:
 - **Heat Pump Installation:** $7,000 - $15,000 (before rebates)
 - **Ductless Mini-Split:** $3,000 - $8,000 (single zone to multi-zone)
 
-### Rebates & Tax Credits We Help With
+### Utility Rebates We Help With
 | Program | Amount | Requirements |
 |---------|-------------|
-| Rocky Mountain Power Wattsmart | $1,000 - $3,000 | Qualifying heat pump, RMP customer |
+| Rocky Mountain Power Wattsmart | Varies by equipment and current program | Qualifying heat pump, RMP customer |
 | Enbridge Gas ThermWise | Varies by equipment | Qualifying gas furnace or dual-fuel system |
-| Federal IRA Section 25C | Expired for 2026 installs | IRS says 25C is not allowed for property placed in service after Dec. 31, 2025 |
+| Federal Section 25C tax credit | Ended | Not available for equipment placed in service after December 31, 2025 (IRS) |
 
-**Note:** Utility rebates may be stackable, but federal HVAC tax credit rules changed after 2025. Verify current Rocky Mountain Power, Enbridge Gas, and IRS eligibility before quoting net installed cost.
+**Note:** Eligibility and amounts depend on the equipment and the utility's current program. Verify current Rocky Mountain Power and Enbridge Gas eligibility before quoting net installed cost.
 
 ## Team Members
 
@@ -168,7 +168,7 @@ A: If the outdoor AC unit hums, clicks, or sits silent while the fan is not spin
 A: Most AC repairs range from $150-$650. Minor repairs (capacitor, contactor) are $150-$300. Major repairs (compressor, blower motor) are $400-$650+.
 
 **Q: Are there rebates for new HVAC systems?**
-A: Yes. Rocky Mountain Power Wattsmart and Enbridge Gas ThermWise may offer utility rebates for qualifying systems. Federal HVAC tax credit rules changed after 2025, so homeowners should verify IRS eligibility before assuming a 2026 installation qualifies. Full cost guide: [HVAC Replacement Cost in Utah: 2026 Pricing Guide](https://salmonhvac.com/blog/hvac-replacement-cost-utah-2026/)
+A: Yes. Rocky Mountain Power Wattsmart and Enbridge Gas ThermWise may offer utility rebates for qualifying systems. The federal Section 25C credit ended for equipment placed in service after December 31, 2025. Full cost guide: [HVAC Replacement Cost in Utah: 2026 Pricing Guide](https://salmonhvac.com/blog/hvac-replacement-cost-utah-2026/)
 
 **Q: Do you offer financing?**
 A: Yes, we offer financing options for equipment installations. Ask about current rates and terms. See: [HVAC Financing for Northern Utah Homeowners](https://salmonhvac.com/financing/)

@@ -13,7 +13,7 @@ const manualDescriptions = {
   'blog/why-regular-hvac-maintenance-matters-more-in-utahs-dry-climate/index.html':
     "Utah's dry climate is hard on HVAC systems. Regular maintenance prevents costly breakdowns, improves air quality, and keeps your system running efficiently.",
   'blog/what-are-the-benefits-of-energy-efficient-hvac-system-installation-in-utah/index.html':
-    "Energy-efficient HVAC systems reduce energy bills, improve air quality, and increase home value. Utah homeowners may also qualify for rebates and tax credits.",
+    "Energy-efficient HVAC systems reduce energy bills, improve air quality, and increase home value. Utah homeowners may also qualify for local utility rebates.",
   'blog/air-conditioner-not-cooling-top-causes-and-fixes-for-utah-homes/index.html':
     "AC not cooling your Utah home? From low refrigerant to frozen coils and clogged filters, Salmon HVAC explains the most common causes and how to fix them.",
   'blog/how-to-choose-the-best-air-conditioning-service/index.html':
@@ -33,7 +33,7 @@ const manualDescriptions = {
   'blog/what-indoor-air-quality-solutions-are-available-from-utah-hvac-experts/index.html':
     "From HEPA filters and UV purifiers to whole-home humidifiers and ventilation upgrades, Salmon HVAC offers air quality solutions for Utah homeowners.",
   'blog/utah-heat-pump-rebates-tax-credits-the-complete-2026-guide-for-homeowners/index.html':
-    "Stack Rocky Mountain Power and Enbridge Gas rebates to save thousands on a Utah heat pump in 2026 — even without the federal 25C tax credit.",
+    "See which Rocky Mountain Power and Enbridge Gas rebates you can still get on a Utah heat pump, now that the federal 25C tax credit has ended.",
   'blog/hvac-for-room-additions-adu-utah/index.html':
     "Adding a room in northern Utah? Your existing HVAC system may not handle it. Here's when to extend ductwork vs. install a dedicated ductless mini-split.",
   'blog/r410a-r454b-refrigerant-change-utah-homeowners-guide/index.html':
