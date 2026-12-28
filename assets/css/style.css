@@ -75,8 +75,8 @@ a.flip-card:focus-visible .flip-card-inner{transform:rotateY(180deg)}
 /* The base reset makes every link look like plain text. Links inside running
    copy need to be recognizable. Underline only: it inherits the text color, so
    it stays readable on both light and dark sections. */
-main p a:not([class]):not([style]),.content-section p a:not([class]):not([style]),article li a:not([class]):not([style]),.service-list a:not([class]):not([style]),.neighboring-cities a:not([class]):not([style]),.service-links-list a:not([class]):not([style]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-main p a:not([class]):not([style]):hover,article li a:not([class]):not([style]):hover,.service-list a:not([class]):not([style]):hover,.neighboring-cities a:not([class]):not([style]):hover,.service-links-list a:not([class]):not([style]):hover{text-decoration-thickness:2px}
+main p a:not([class]):not([style]),.content-section p a:not([class]):not([style]),article li a:not([class]):not([style]),.service-list a:not([class]):not([style]),.neighboring-cities a:not([class]):not([style]),.service-links-list a:not([class]):not([style]),.areas-list a:not([class]):not([style]),.neighboring-cities~p a:not([class]):not([style]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+main p a:not([class]):not([style]):hover,article li a:not([class]):not([style]):hover,.service-list a:not([class]):not([style]):hover,.neighboring-cities a:not([class]):not([style]):hover,.service-links-list a:not([class]):not([style]):hover,.areas-list a:not([class]):not([style]):hover,.neighboring-cities~p a:not([class]):not([style]):hover{text-decoration-thickness:2px}
 .related-services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
 .related-service-card{display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 16px;background:#fff;border:1px solid #ddd;border-left:4px solid var(--brand-magenta);color:var(--dark-bg);font-weight:600;line-height:1.3}
 .related-service-card i{color:var(--brand-magenta-text)}
