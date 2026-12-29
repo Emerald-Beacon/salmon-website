@@ -198,7 +198,7 @@ var _gtmTimer=setTimeout(_loadGTM,10000);
   <noscript><link rel="stylesheet" href="/assets/css/fontawesome-subset.css"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="/assets/css/style.css?v=7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
   <link rel="stylesheet" href="/assets/css/usability.css?v=1">
   <link rel="stylesheet" href="/assets/css/meet.css?v=1">
 
@@ -243,7 +243,7 @@ ${region("cta")}
 
 ${region("footer")}
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=6" defer></script>
 </body>
 </html>
 `;

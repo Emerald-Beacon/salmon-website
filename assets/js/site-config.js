@@ -18,6 +18,7 @@ const SITE_CONFIG = {
   emailOffice: "office@salmonhvac.com",
   emailWeb: "wmarriott@salmonhvac.com",
   website: "https://salmonhvac.com",
+  licenseNumber: "14130776-5501",
   founded: "1979",
   yearsInBusiness: 47,
   certifications: ["Daikin Comfort Pro Authorized Dealer"],

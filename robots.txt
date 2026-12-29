@@ -4,7 +4,6 @@
 # Default: all crawlers welcome (polite crawl-delay for generic bots)
 User-agent: *
 Allow: /
-Disallow: /commercial-portfolio/
 Crawl-delay: 1
 
 # AI assistants & answer engines — explicitly welcome, no crawl-delay.
@@ -25,7 +24,6 @@ User-agent: meta-externalagent
 User-agent: DuckAssistBot
 User-agent: cohere-ai
 Allow: /
-Disallow: /commercial-portfolio/
 
 # Sitemaps
 Sitemap: https://salmonhvac.com/sitemap.xml

@@ -33,6 +33,18 @@
   to = "/our-team/"
   status = 302
 
+# Older heat pump rebate guide (March 25, 2026) promised the expired federal 25C
+# credit. Retired in favor of the updated guide.
+[[redirects]]
+  from = "/blog/utah-heat-pump-rebates-guide/"
+  to = "/blog/utah-heat-pump-rebates-tax-credits-the-complete-2026-guide-for-homeowners/"
+  status = 301
+
+[[redirects]]
+  from = "/utah-heat-pump-rebates-guide/"
+  to = "/blog/utah-heat-pump-rebates-tax-credits-the-complete-2026-guide-for-homeowners/"
+  status = 301
+
 # Removed duct cleaning posts (service not offered) -> related IAQ post
 [[redirects]]
   from = "/blog/the-benefits-of-duct-cleaning-in-utah-improving-indoor-air-quality-for-your-family/"

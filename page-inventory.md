@@ -126,7 +126,6 @@ Total pages scanned: 189
 | /blog/top-signs-you-need-furnace-repair-and-how-to-avoid-costly-breakdowns/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 155 |
 | /blog/understanding-smart-hvac-technology-the-future-of-utah-home-comfort-systems/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 149 |
 | /blog/understanding-your-furnace-how-it-works-common-issues-and-when-to-call-for-repair/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 150 |
-| /blog/utah-heat-pump-rebates-guide/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 145 |
 | /blog/utah-heat-pump-rebates-tax-credits-the-complete-2026-guide-for-homeowners/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 140 |
 | /blog/utah-hvac-air-filter-replacement-guide/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 82 |
 | /blog/utah-wildfire-smoke-hvac-filter-guide/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 158 |
@@ -170,7 +169,7 @@ Total pages scanned: 189
 | /blog/your-first-30-minutes-heating-emergency-action-plan/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 151 |
 | /blog/your-guide-to-hvac-repairs-in-salt-lake-what-utah-homeowners-should-know/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 150 |
 | /blog/your-hvac-thermostat-may-be-sabotaging-your-comfort/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 147 |
-| /commercial-portfolio/ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |  | ✅ | 167 |
+| /commercial-portfolio/ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |  | ✅ | 146 |
 | /contact/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 134 |
 | /financing/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 163 |
 | /get-quote/ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ | 127 |

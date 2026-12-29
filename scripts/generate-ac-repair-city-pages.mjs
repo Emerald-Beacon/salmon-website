@@ -295,6 +295,18 @@ function linkedList(items) {
   return items.map(([label, href]) => `        <li><a href="${href}">${label}</a></li>`).join("\n");
 }
 
+// Cross-links between the city repair pages, so each one is reachable from the others.
+function otherRepairCities(city) {
+  const order = ["salt-lake-city-ut", "bountiful-ut", "farmington-ut", "layton-ut", "ogden-ut"];
+  const links = order
+    .filter((slug) => slug !== city.slug)
+    .map((slug, i) => {
+      const { name } = cities.find((c) => c.slug === slug);
+      return `<a href="/areas/${slug}/ac-repair/">${i === 0 ? "AC repair in " : ""}${name}</a>`;
+    });
+  return `${links.slice(0, -1).join(", ")}, and ${links.at(-1)}`;
+}
+
 function faqMarkup(city) {
   return city.faq.map(([question, answer]) => `      <div class="faq-item">
         <h3>${question}</h3>
@@ -440,6 +452,7 @@ ${faqMarkup(city)}
     <ul class="neighboring-cities">
 ${linkedList(city.nearby)}
     </ul>
+    <p>We also offer ${otherRepairCities(city)}.</p>
   </div>
 </section>
 
